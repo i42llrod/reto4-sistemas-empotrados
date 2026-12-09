@@ -105,8 +105,7 @@ int main(void)
         FIO2SET0 = (1u << 3);
 
     log_init(&myUart1, LOG_INFO);   // el log usará la UART1 e imprimirá todos los niveles (ERROR, WARNING e INFO)
-    if(myUart1.configured)
-        uart_print(&myUart1, "Reto 4, versión 1!\r\n");
+    log_print(LOG_INFO, "sistema iniciado");
 
     EXTMODE |= (1u << 0);
     EXTPOLAR &= ~(1u << 0);
@@ -116,7 +115,7 @@ int main(void)
     PCLKSEL0 &= ~(1u << 3);
     PCLKSEL0 |= (1u << 2);
     T0PR = 3999u;
-    T0MR0 = 5000;
+    T0MR0 = 10000;
     T0MCR = 3u;
     T0IR = 0xFFu;
     VICIntSelect &= ~(1u << 4);
@@ -128,20 +127,23 @@ int main(void)
     // habilitamos la interrupción por TIMER0
     VICIntEnable |=(1u << 4);
     T0TCR = 1u;
-    while(1)
+
+     while(1)
     {
-        uart_print(&myUart1, "me voy a dormir! \r\n");
-        PCON |= (1u << 0);
-        if(flags)
+        PCON |= (1u << 0);                // dormir hasta una interrupción
+
+        if (flags & (1u << 0))            // ¿ha sido el botón? (bit 0)
         {
-            counter++;
-            FIO2CLR0 = ~counter; 
-            FIO2SET0 = counter;
-            uart_print(&myUart1, "printing number: ");
-            uart_print(&myUart1, uint8_tToString(counter));
-            uart_print(&myUart1, "\r\n");
-            flags = 0;
+            counter++;                    // sumamos 1
+            FIO2CLR0 = ~counter;          // apagamos los LEDs que son 0
+            FIO2SET0 = counter;           // encendemos los LEDs que son 1
+            log_print(LOG_INFO, "boton pulsado");
         }
+        if (flags & (1u << 1))            // ¿ha sido el timer? (bit 1)
+        {
+            log_print(LOG_ERROR, "tiempo expirado: 10 s sin pulsar el boton");
+        }
+        flags = 0;                        // eventos atendidos
     }
     return 0;
 }
