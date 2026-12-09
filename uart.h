@@ -62,6 +62,7 @@ static uint8_t configureUart(lpc_uart* myUart)
             U1FDR = 0x10;
         }
         U1LCR = (3u << 0);
+        U1FCR = 0x07;   // activamos y vaciamos las FIFOs (obligatorio según el manual) *igual que p2*
         myUart->configured = 1;
     }
     else

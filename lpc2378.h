@@ -46,6 +46,8 @@
 #define U1THR       (*(volatile uint8_t*) 0xE0010000u)
 // estado de la línea pág 446
 #define U1LSR       (*(volatile uint8_t*) 0xE0010014u)
+// control de las FIFOs de la UART1, pág 448: el bit 0 DEBE estar a 1
+#define U1FCR       (*(volatile uint8_t*) 0xE0010008u) //*Nuevooo*, aunque igual que en la p2
 // interrupciones externas, flanco o nivel pág: 37
 #define EXTMODE     (*(volatile uint8_t*) 0xE01FC148u)
 // interrupciones externas a nivel bajo o alto /flanco a bajo o a alto
