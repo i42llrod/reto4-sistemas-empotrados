@@ -1,4 +1,4 @@
-reto 4, implementar un log de eventos mediante UART
+Reto 4, implementar un log de eventos mediante UART
 ===
 
 # Objetivo del reto
