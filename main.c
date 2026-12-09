@@ -1,9 +1,9 @@
 #include <stdint.h>
 #include "lpc2378.h" 
 #include "uart.h"
+#include "log.h"
 
 volatile uint8_t flags;
-
 const char* uint8_tToString(uint8_t number)
 {
     static char sNumber[3];
@@ -103,6 +103,8 @@ int main(void)
     }
     else
         FIO2SET0 = (1u << 3);
+
+    log_init(&myUart1, LOG_INFO);   // el log usará la UART1 e imprimirá todos los niveles (ERROR, WARNING e INFO)
     if(myUart1.configured)
         uart_print(&myUart1, "Reto 4, versión 1!\r\n");
 
