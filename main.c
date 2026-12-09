@@ -138,6 +138,8 @@ int main(void)
             FIO2CLR0 = ~counter;          // apagamos los LEDs que son 0
             FIO2SET0 = counter;           // encendemos los LEDs que son 1
             log_print(LOG_INFO, "boton pulsado");
+            if (counter == 0)             // ha pasado de 255 a 0
+                log_print(LOG_WARNING, "el contador ha desbordado y vuelve a 0");
         }
         if (flags & (1u << 1))            // ¿ha sido el timer? (bit 1)
         {
